@@ -1,0 +1,69 @@
+# SQL Server 2025 LocalDB – CMD Quick Notes
+
+## 1. Check installed LocalDB versions
+```cmd
+sqllocaldb versions
+```
+
+## 2. List available LocalDB instances
+```cmd
+sqllocaldb info
+```
+
+## 3. Create a LocalDB instance (only once)
+```cmd
+sqllocaldb create MSSQLLocalDB
+```
+
+## 4. Start LocalDB
+```cmd
+sqllocaldb start MSSQLLocalDB
+```
+
+## 5. Check instance status and details
+```cmd
+sqllocaldb info MSSQLLocalDB
+```
+Expected state: `Running`
+
+## 6. Stop LocalDB
+```cmd
+sqllocaldb stop MSSQLLocalDB
+```
+
+## 7. Delete a LocalDB instance (only if required)
+```cmd
+sqllocaldb delete MSSQLLocalDB
+```
+Warning: Deleting an instance can remove its associated databases. Back up important databases first.
+
+---
+
+## SSMS Connection Details
+
+- Server type: Database Engine
+- Server name: `(localdb)\MSSQLLocalDB`
+- Authentication: Windows Authentication
+
+## Daily Startup Routine
+
+Open CMD and run:
+
+```cmd
+sqllocaldb start MSSQLLocalDB
+```
+
+Then open SSMS and connect using:
+
+```text
+(localdb)\MSSQLLocalDB
+```
+
+## Important Notes
+
+- LocalDB runs under your Windows user account.
+- It starts on demand when a client connects, and can also be started manually.
+- No separate SQL Server Windows service needs to be started.
+- Your databases persist between sessions.
+- You don't need to recreate the instance every day.
+- Stop it manually only when you want to.
